@@ -1,0 +1,196 @@
+* {
+    box-sizing: border-box;
+}
+
+.ludo-container {
+    width: 450px;
+    margin: 20px auto;
+}
+
+.ludo-container .ludo {
+
+    height: 450px;
+    width: 100%;
+    background-image: url('./ludo-bg.jpg');
+    background-size: contain;
+    position: relative;
+}
+
+.player-pieces {
+    height:100%;
+    width: 100%;
+}
+
+.player-piece {
+    width: 3.5%;
+    height: 3.5%;
+    border: 2px solid;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: darkslategray;
+    font-weight: bold;
+    line-height: 1;
+    text-align: center;
+    border-radius: 10px;
+    position: absolute;
+    transform: translate(50%, 50%);
+    transition: all .2s;
+
+
+
+    z-index: 1;
+
+    /* top: 15%;
+    left: 50%; */
+}
+.player-piece.highlight {
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    transform: translate(50%, 50%) scale(1.2);
+    background-color: rgba(255, 255, 255, 0.8);
+    border-color: #000;
+    animation: spin 1s infinite linear;
+
+
+    
+}
+@keyframes spin {
+    0% {
+        transform: translate(50%, 50%) rotate(0deg);
+    }
+    50% {
+        transform: translate(50%, 50%) rotate(180deg) scale(1.4);
+    }
+    100% {
+        transform: translate(50%, 50%) rotate(360deg);
+    }
+}
+
+[player-id="P1"].player-piece {
+    background-color: #2eafff;
+}
+
+[player-id="P2"].player-piece {
+    background-color: #00b550;
+}
+[player-id="P3"].player-piece {
+  background-color: #ffc107;
+}
+[player-id="P4"].player-piece {
+  background-color:  #ff5722;
+}
+
+
+
+.player-base {
+    width: 40%;
+    height:40%;
+    border: 30px solid;
+    position: absolute;
+}
+
+.player-bases [player-id="P1"].player-base {
+    bottom: 0;
+    left: 0;
+    border-color: #1295e7;
+}
+
+.player-bases [player-id="P2"].player-base {
+    top: 0;
+    right: 0;
+    border-color: #049645;
+}
+.player-bases [player-id="P3"].player-base {
+  top: 0;
+  left: 0;
+  border-color: #ffc107;
+}
+.player-bases [player-id="P4"].player-base {
+  bottom: 0;
+  right: 0;
+  border-color:#ff5722;
+}
+
+.player-base.highlight {
+    animation: border-blink .7s infinite ease-in-out;
+    border-color: BLACK (255, 255, 255, 0.8);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    transform: scale(1.05);
+    background-color: BLACK (255, 255, 255, 0.1);
+    transition: all 0.3s ease-in-out;
+
+}
+
+@keyframes border-blink {
+    50% {
+        border-color: rgba(255, 255, 255, 0.8);
+        
+
+    }
+}
+
+.btn {
+    padding: 8px 20px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    margin-top: 10px;
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    color: #fff;
+    background-color: red;
+    font-weight: bold;
+    width: 100%;
+    max-width: 200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+
+
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+
+
+}
+
+.btn-dice {
+    background-color: #009d60;
+    color: white;
+
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+
+}
+
+.dice-value {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    text-align: center;
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #f0f0f0;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    width: 100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+
+
+} 
